@@ -27,13 +27,29 @@ var NaN = 42;`
 * non-strict-mode: usually fail silently
 * strict-mode: it throws a TypeError exception
 
+3. Duplicated properties in objects
 
+`var myObject = {
+   x: '5',
+   y: 'a string',
+   x: 'another string'
+}
+console.log(myObject.x); // 'another string'
+`
+* non-strict-mode: just take the last definition and override the previous ones.
+* strict-mode: this will throw a syntax error
 
+4. Arguments in functions
 
+`function doTheThing (a, b, a, a) {
+    // ...
+}`
 
+* non-strict-mode: we can repeat arguments names in functions. The late occurrence of this arguments will override the previous ones.
+* strict-mode: get a syntax error. Similarly, we can’t override the arguments property in a function, and neither access the arguments of other functions
 
-
-
+5. some protected variables are blocked
+Strict mode forbids us to use some words that will be protected in future versions of the ECMAScript (some of them already implemented in some or all browsers), like: implements, interface, let, package, private, protected, public, static, and yield.
 
 # 2. What is "this"
 1. “this” refers to global object
